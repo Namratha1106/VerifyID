@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">VeriShield AI</string>
+    <string name="brand_part_verishield">VeriShield&#160;</string>
+    <string name="brand_part_ai">AI</string>
+    <string name="splash_subtitle">AI-Powered Identity &amp; Document Security</string>
+    <string name="get_started_button">Get Started  →</string>
+    <string name="continue_button">Continue  →</string>
+    <string name="button_continue">Continue  →</string>
+    <string name="button_skip">Skip</string>
+    <string name="security_note">🔒  Intelligent protection. Made simple.</string>
+    <string name="app_logo_description">VeriShield AI logo</string>
+
+    <!-- Onboarding strings -->
+    <string name="badge_ai_protected">AI PROTECTED</string>
+    <string name="badge_sparkles">✨&#160;&#160;</string>
+
+    <string name="onboarding_title_1">Verify Documents\nInstantly</string>
+    <string name="onboarding_subtitle_1">AI analyzes identity documents for authenticity and suspicious modifications.</string>
+
+    <string name="onboarding_title_2">Confirm It\'s Really You</string>
+    <string name="onboarding_subtitle_2">Advanced face matching and liveness detection help prevent identity fraud.</string>
+
+    <string name="onboarding_title_3">Bank-Grade Protection</string>
+    <string name="onboarding_subtitle_3">Your sensitive data is encrypted end-to-end with total privacy guaranteed.</string>
+
+    <!-- Auth strings -->
+    <string name="auth_title">Welcome Back</string>
+    <string name="auth_subtitle">Sign in to access secure document verification</string>
+    <string name="auth_button_sign_in">Sign In  →</string>
+</resources>
