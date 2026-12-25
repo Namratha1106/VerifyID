@@ -1,87 +1,194 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/qrScannerContainer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0F172A"
-    tools:context=".QrScannerActivity">
+    android:background="#0F172A">
 
-    <!-- Top Header -->
-    <RelativeLayout
-        android:id="@+id/qrHeader"
-        android:layout_width="match_parent"
+    <!-- Live Camera Preview -->
+    <androidx.camera.view.PreviewView
+        android:id="@+id/qrPreviewView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@+id/bottomPanel"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Top Header Bar -->
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:padding="20dp">
+        android:background="#990F172A"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="14dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
-            android:id="@+id/ivBack"
-            android:layout_width="38dp"
-            android:layout_height="38dp"
-            android:layout_alignParentStart="true"
-            android:layout_centerVertical="true"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:clickable="true"
-            android:contentDescription="Back"
-            android:focusable="true"
-            android:padding="8dp"
-            android:src="@drawable/ic_shield" />
+            android:id="@+id/ivBackQr"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:contentDescription="@string/cd_back"
+            android:padding="6dp"
+            android:src="@android:drawable/ic_menu_revert"
+            app:tint="#FFFFFF" />
 
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_centerInParent="true"
-            android:text="Scan QR / Barcode"
-            android:textColor="@color/white"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:text="@string/qr_scanner_title"
+            android:textColor="#FFFFFF"
             android:textSize="17sp"
             android:textStyle="bold" />
-    </RelativeLayout>
 
-    <!-- QR Viewfinder Frame -->
-    <FrameLayout
-        android:layout_width="260dp"
-        android:layout_height="260dp"
-        android:layout_centerInParent="true"
-        android:background="@drawable/bg_card_progress">
+        <Button
+            android:id="@+id/btnPickQrImage"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_marginEnd="6dp"
+            android:backgroundTint="#334155"
+            android:text="@string/btn_gallery"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp" />
 
-        <ImageView
-            android:layout_width="120dp"
-            android:layout_height="120dp"
-            android:layout_gravity="center"
-            android:src="@drawable/ic_qr_code"
-            android:contentDescription="QR Viewfinder" />
+        <Button
+            android:id="@+id/btnToggleTorch"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:backgroundTint="#334155"
+            android:text="@string/btn_flash_off"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- Center Scan Guide Box -->
+    <View
+        android:id="@+id/scanFrameBox"
+        android:layout_width="240dp"
+        android:layout_height="240dp"
+        android:alpha="0.22"
+        android:background="@drawable/bg_pill_yellow"
+        app:layout_constraintBottom_toTopOf="@+id/tvScanHint"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/topBar"
+        app:layout_constraintVertical_chainStyle="packed" />
+
+    <TextView
+        android:id="@+id/tvScanHint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:background="#AA0F172A"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="6dp"
+        android:text="@string/qr_scan_hint"
+        android:textColor="#F8FAFC"
+        android:textSize="12.5sp"
+        app:layout_constraintBottom_toTopOf="@+id/btnCaptureScan"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/scanFrameBox" />
+
+    <!-- Direct Capture & Scan Button -->
+    <Button
+        android:id="@+id/btnCaptureScan"
+        android:layout_width="wrap_content"
+        android:layout_height="44dp"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="#16A34A"
+        android:paddingHorizontal="22dp"
+        android:text="@string/btn_capture_scan_now"
+        android:textAllCaps="false"
+        android:textColor="#FFFFFF"
+        android:textSize="13.5sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@+id/bottomPanel"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvScanHint" />
+
+    <!-- Bottom Status & Extracted Data Panel -->
+    <LinearLayout
+        android:id="@+id/bottomPanel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="#FFFFFF"
+        android:orientation="vertical"
+        android:padding="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
 
         <TextView
+            android:id="@+id/tvQrFormatBadge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="bottom|center_horizontal"
-            android:layout_marginBottom="16dp"
-            android:background="@drawable/bg_badge_ai"
-            android:paddingStart="12dp"
-            android:paddingTop="4dp"
-            android:paddingEnd="12dp"
-            android:paddingBottom="4dp"
-            android:text="Align QR Code within frame"
-            android:textColor="@color/primary_blue"
+            android:background="#DBEAFE"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="4dp"
+            android:text="@string/qr_scanning_live_hd"
+            android:textColor="#1E40AF"
             android:textSize="12sp"
             android:textStyle="bold" />
-    </FrameLayout>
 
-    <!-- Scan Action Button -->
-    <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/btnSimulateQrScan"
-        android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:layout_alignParentBottom="true"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
-        android:layout_marginBottom="32dp"
-        android:background="@drawable/bg_primary_button"
-        android:elevation="4dp"
-        android:stateListAnimator="@null"
-        android:text="Scan QR Code  →"
-        android:textAllCaps="false"
-        android:textColor="@color/white"
-        android:textSize="16sp"
-        android:textStyle="bold" />
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="135dp"
+            android:layout_marginTop="10dp"
+            android:background="#F8FAFC"
+            android:padding="10dp">
 
-</RelativeLayout>
+            <TextView
+                android:id="@+id/tvExtractedQrContent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/qr_waiting_instruction"
+                android:textColor="#0F172A"
+                android:textIsSelectable="true"
+                android:textSize="13.5sp" />
+        </ScrollView>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnRescanQr"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:backgroundTint="#E2E8F0"
+                android:text="@string/btn_scan_again"
+                android:textAllCaps="false"
+                android:textColor="#0F172A"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnCopyQrData"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:backgroundTint="#2563EB"
+                android:enabled="false"
+                android:text="@string/btn_copy_and_done"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -73,7 +73,7 @@
                 </LinearLayout>
             </RelativeLayout>
 
-            <!-- Fingerprint Squircle Badge -->
+            <!-- Shield / Lock Badge -->
             <FrameLayout
                 android:layout_width="48dp"
                 android:layout_height="48dp"
@@ -84,8 +84,8 @@
                     android:layout_width="26dp"
                     android:layout_height="26dp"
                     android:layout_gravity="center"
-                    android:src="@drawable/ic_fingerprint"
-                    android:contentDescription="Biometric Icon" />
+                    android:src="@drawable/ic_lock"
+                    android:contentDescription="Security Icon" />
             </FrameLayout>
 
             <!-- Heading & Subtitle -->
@@ -123,7 +123,7 @@
                 android:layout_height="52dp"
                 android:layout_marginTop="8dp"
                 android:background="@drawable/bg_input_field"
-                android:hint="you@example.com"
+                android:hint="you@example.com or mobile"
                 android:inputType="textEmailAddress"
                 android:paddingStart="16dp"
                 android:paddingEnd="16dp"
@@ -145,19 +145,6 @@
                     android:text="Password"
                     android:textColor="@color/text_primary"
                     android:textSize="13.5sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvToggleOtp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentEnd="true"
-                    android:background="?attr/selectableItemBackground"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:text="Use OTP"
-                    android:textColor="@color/brand_blue"
-                    android:textSize="13sp"
                     android:textStyle="bold" />
             </RelativeLayout>
 
@@ -196,85 +183,42 @@
                     android:src="@drawable/ic_eye" />
             </RelativeLayout>
 
+            <!-- Forgot Password Row -->
+            <TextView
+                android:id="@+id/tvForgotPassword"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:layout_marginTop="10dp"
+                android:background="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:text="Forgot password?"
+                android:textColor="@color/brand_blue"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
             <!-- Main Continue Button -->
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnSignIn"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
-                android:layout_marginTop="28dp"
+                android:layout_marginTop="24dp"
                 android:background="@drawable/bg_primary_button"
                 android:elevation="4dp"
                 android:stateListAnimator="@null"
-                android:text="Continue  →"
+                android:text="Sign In  →"
                 android:textAllCaps="false"
                 android:textColor="@color/white"
                 android:textSize="16sp"
                 android:textStyle="bold" />
-
-            <!-- Divider: or continue with -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="22dp"
-                android:layout_marginBottom="22dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <View
-                    android:layout_width="0dp"
-                    android:layout_height="1dp"
-                    android:layout_weight="1"
-                    android:background="#E2E8F0" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:layout_marginEnd="12dp"
-                    android:text="or continue with"
-                    android:textColor="#94A3B8"
-                    android:textSize="12.5sp" />
-
-                <View
-                    android:layout_width="0dp"
-                    android:layout_height="1dp"
-                    android:layout_weight="1"
-                    android:background="#E2E8F0" />
-            </LinearLayout>
-
-            <!-- Continue with Face ID Button -->
-            <LinearLayout
-                android:id="@+id/btnFaceId"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:background="@drawable/bg_button_outline"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:layout_marginEnd="10dp"
-                    android:src="@drawable/ic_face_id"
-                    android:contentDescription="Face ID Icon" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Continue with Face ID"
-                    android:textColor="@color/text_primary"
-                    android:textSize="14.5sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
 
             <!-- Register Link -->
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
-                android:layout_marginTop="24dp"
+                android:layout_marginTop="28dp"
                 android:orientation="horizontal">
 
                 <TextView
@@ -302,7 +246,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
-                android:layout_marginTop="32dp"
+                android:layout_marginTop="36dp"
                 android:gravity="center"
                 android:orientation="horizontal">
 
@@ -321,15 +265,6 @@
                     android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginTop="4dp"
-                android:text="Interactive demo — sign-in and verification are simulated."
-                android:textColor="#94A3B8"
-                android:textSize="11sp" />
 
         </LinearLayout>
 

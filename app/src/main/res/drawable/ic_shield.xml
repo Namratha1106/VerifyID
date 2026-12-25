@@ -5,30 +5,35 @@
     android:viewportWidth="40"
     android:viewportHeight="40">
 
+    <!-- Circular Purple Background -->
+    <path
+        android:fillColor="#7C3AED"
+        android:pathData="M20,2 A18,18 0 1,1 19.99,2 Z" />
+
     <!-- White shield outline -->
     <path
         android:fillColor="@android:color/transparent"
         android:strokeColor="#FFFFFF"
-        android:strokeWidth="3.2"
+        android:strokeWidth="2.6"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
-        android:pathData="M20,4
-            C16.5,7.2 13.1,8.7 8.8,9.3
-            V18.2
-            C8.8,25.8 13.2,31.2 20,34.2
-            C26.8,31.2 31.2,25.8 31.2,18.2
-            V9.3
-            C26.9,8.7 23.5,7.2 20,4 Z" />
+        android:pathData="M20,9
+            C16.8,11.8 13.8,13.1 9.8,13.7
+            V20.8
+            C9.8,26.8 13.5,31.2 20,34
+            C26.5,31.2 30.2,26.8 30.2,20.8
+            V13.7
+            C26.2,13.1 23.2,11.8 20,9 Z" />
 
     <!-- White checkmark -->
     <path
         android:fillColor="@android:color/transparent"
         android:strokeColor="#FFFFFF"
-        android:strokeWidth="3.2"
+        android:strokeWidth="2.6"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
-        android:pathData="M14.5,19.5
-            L18.5,23.5
-            L26,15.5" />
+        android:pathData="M15,19.5
+            L18.5,23
+            L25.5,15.5" />
 
 </vector>

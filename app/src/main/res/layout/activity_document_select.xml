@@ -57,7 +57,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="20dp"
+                android:layout_marginBottom="16dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
@@ -93,7 +93,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Verify Your Identity"
+                android:text="Select Document Type"
                 android:textColor="@color/text_primary"
                 android:textSize="26sp"
                 android:textStyle="bold" />
@@ -102,301 +102,287 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text="Select a government-issued document or custom ID to proceed."
+                android:text="Choose from government IDs, academic marksheets, employment certificates, or custom documents."
                 android:textColor="@color/text_secondary"
                 android:textSize="14sp" />
 
-            <!-- Document Options List -->
+            <!-- Search Bar -->
+            <EditText
+                android:id="@+id/etSearchDoc"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_input_field"
+                android:hint="Search document type..."
+                android:inputType="text"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:textColor="@color/text_primary"
+                android:textColorHint="#94A3B8"
+                android:textSize="14sp" />
+
+            <!-- Document Options List Container -->
             <LinearLayout
+                android:id="@+id/layoutDocCategories"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="16dp"
                 android:orientation="vertical">
 
-                <!-- 1. Aadhaar Card -->
+                <!-- CATEGORY 1: Government Identity Documents -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="Government Identity Documents"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <!-- Aadhaar Card -->
                 <RelativeLayout
                     android:id="@+id/optAadhaar"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
                     android:background="@drawable/bg_card_white"
                     android:clickable="true"
                     android:focusable="true"
                     android:padding="16dp">
-
-                    <ImageView
-                        android:id="@+id/iconAadhaar"
-                        android:layout_width="38dp"
-                        android:layout_height="38dp"
-                        android:layout_alignParentStart="true"
-                        android:layout_centerVertical="true"
-                        android:background="@drawable/bg_squircle_blue"
-                        android:padding="8dp"
-                        android:src="@drawable/ic_fingerprint"
-                        android:contentDescription="Aadhaar Card" />
-
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_centerVertical="true"
-                        android:layout_marginStart="14dp"
-                        android:layout_toEndOf="@+id/iconAadhaar"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Aadhaar Card"
-                            android:textColor="@color/text_primary"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="12-digit unique identity document"
-                            android:textColor="@color/text_secondary"
-                            android:textSize="12.5sp" />
+                    <ImageView android:id="@+id/iconAadhaar" android:layout_width="38dp" android:layout_height="38dp" android:layout_alignParentStart="true" android:layout_centerVertical="true" android:background="@drawable/bg_squircle_blue" android:padding="8dp" android:src="@drawable/ic_fingerprint" android:contentDescription="Aadhaar" />
+                    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="14dp" android:layout_toEndOf="@+id/iconAadhaar" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Aadhaar Card" android:textColor="@color/text_primary" android:textSize="15sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="12-digit unique identity document" android:textColor="@color/text_secondary" android:textSize="12.5sp" />
                     </LinearLayout>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentEnd="true"
-                        android:layout_centerVertical="true"
-                        android:text="→"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="16sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:text="→" android:textColor="@color/text_secondary" android:textSize="16sp" />
                 </RelativeLayout>
 
-                <!-- 2. PAN Card -->
+                <!-- PAN Card -->
                 <RelativeLayout
                     android:id="@+id/optPan"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="8dp"
                     android:background="@drawable/bg_card_white"
                     android:clickable="true"
                     android:focusable="true"
                     android:padding="16dp">
-
-                    <ImageView
-                        android:id="@+id/iconPan"
-                        android:layout_width="38dp"
-                        android:layout_height="38dp"
-                        android:layout_alignParentStart="true"
-                        android:layout_centerVertical="true"
-                        android:background="@drawable/bg_squircle_blue"
-                        android:padding="8dp"
-                        android:src="@drawable/ic_doc_scan"
-                        android:contentDescription="PAN Card" />
-
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_centerVertical="true"
-                        android:layout_marginStart="14dp"
-                        android:layout_toEndOf="@+id/iconPan"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="PAN Card"
-                            android:textColor="@color/text_primary"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="Permanent account number tax ID"
-                            android:textColor="@color/text_secondary"
-                            android:textSize="12.5sp" />
+                    <ImageView android:id="@+id/iconPan" android:layout_width="38dp" android:layout_height="38dp" android:layout_alignParentStart="true" android:layout_centerVertical="true" android:background="@drawable/bg_squircle_blue" android:padding="8dp" android:src="@drawable/ic_doc_scan" android:contentDescription="PAN" />
+                    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="14dp" android:layout_toEndOf="@+id/iconPan" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="PAN Card" android:textColor="@color/text_primary" android:textSize="15sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Permanent account number tax ID" android:textColor="@color/text_secondary" android:textSize="12.5sp" />
                     </LinearLayout>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentEnd="true"
-                        android:layout_centerVertical="true"
-                        android:text="→"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="16sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:text="→" android:textColor="@color/text_secondary" android:textSize="16sp" />
                 </RelativeLayout>
 
-                <!-- 3. Passport -->
+                <!-- Passport -->
                 <RelativeLayout
                     android:id="@+id/optPassport"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="8dp"
                     android:background="@drawable/bg_card_white"
                     android:clickable="true"
                     android:focusable="true"
                     android:padding="16dp">
-
-                    <ImageView
-                        android:id="@+id/iconPassport"
-                        android:layout_width="38dp"
-                        android:layout_height="38dp"
-                        android:layout_alignParentStart="true"
-                        android:layout_centerVertical="true"
-                        android:background="@drawable/bg_squircle_blue"
-                        android:padding="8dp"
-                        android:src="@drawable/ic_user_profile"
-                        android:contentDescription="Passport" />
-
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_centerVertical="true"
-                        android:layout_marginStart="14dp"
-                        android:layout_toEndOf="@+id/iconPassport"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Passport"
-                            android:textColor="@color/text_primary"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="International travel &amp; identity document"
-                            android:textColor="@color/text_secondary"
-                            android:textSize="12.5sp" />
+                    <ImageView android:id="@+id/iconPassport" android:layout_width="38dp" android:layout_height="38dp" android:layout_alignParentStart="true" android:layout_centerVertical="true" android:background="@drawable/bg_squircle_blue" android:padding="8dp" android:src="@drawable/ic_user_profile" android:contentDescription="Passport" />
+                    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="14dp" android:layout_toEndOf="@+id/iconPassport" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Passport" android:textColor="@color/text_primary" android:textSize="15sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="International travel &amp; ID with MRZ" android:textColor="@color/text_secondary" android:textSize="12.5sp" />
                     </LinearLayout>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentEnd="true"
-                        android:layout_centerVertical="true"
-                        android:text="→"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="16sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:text="→" android:textColor="@color/text_secondary" android:textSize="16sp" />
                 </RelativeLayout>
 
-                <!-- 4. Driving License -->
+                <!-- Driving Licence -->
                 <RelativeLayout
                     android:id="@+id/optDrivingLicense"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="8dp"
                     android:background="@drawable/bg_card_white"
                     android:clickable="true"
                     android:focusable="true"
                     android:padding="16dp">
-
-                    <ImageView
-                        android:id="@+id/iconDl"
-                        android:layout_width="38dp"
-                        android:layout_height="38dp"
-                        android:layout_alignParentStart="true"
-                        android:layout_centerVertical="true"
-                        android:background="@drawable/bg_squircle_blue"
-                        android:padding="8dp"
-                        android:src="@drawable/ic_doc_scan"
-                        android:contentDescription="Driving License" />
-
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_centerVertical="true"
-                        android:layout_marginStart="14dp"
-                        android:layout_toEndOf="@+id/iconDl"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Driving License"
-                            android:textColor="@color/text_primary"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="Government-issued driving ID card"
-                            android:textColor="@color/text_secondary"
-                            android:textSize="12.5sp" />
+                    <ImageView android:id="@+id/iconDl" android:layout_width="38dp" android:layout_height="38dp" android:layout_alignParentStart="true" android:layout_centerVertical="true" android:background="@drawable/bg_squircle_blue" android:padding="8dp" android:src="@drawable/ic_doc_scan" android:contentDescription="DL" />
+                    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="14dp" android:layout_toEndOf="@+id/iconDl" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Driving Licence" android:textColor="@color/text_primary" android:textSize="15sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="State transport driving ID card" android:textColor="@color/text_secondary" android:textSize="12.5sp" />
                     </LinearLayout>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentEnd="true"
-                        android:layout_centerVertical="true"
-                        android:text="→"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="16sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:text="→" android:textColor="@color/text_secondary" android:textSize="16sp" />
                 </RelativeLayout>
 
-                <!-- 5. Others Option -->
+                <!-- Voter ID -->
+                <RelativeLayout
+                    android:id="@+id/optVoterId"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:background="@drawable/bg_card_white"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:padding="16dp">
+                    <ImageView android:id="@+id/iconVoter" android:layout_width="38dp" android:layout_height="38dp" android:layout_alignParentStart="true" android:layout_centerVertical="true" android:background="@drawable/bg_squircle_blue" android:padding="8dp" android:src="@drawable/ic_shield_check" android:contentDescription="Voter ID" />
+                    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="14dp" android:layout_toEndOf="@+id/iconVoter" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Voter ID" android:textColor="@color/text_primary" android:textSize="15sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Election Commission EPIC document" android:textColor="@color/text_secondary" android:textSize="12.5sp" />
+                    </LinearLayout>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:text="→" android:textColor="@color/text_secondary" android:textSize="16sp" />
+                </RelativeLayout>
+
+                <!-- CATEGORY 2: Academic Documents -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="Academic Documents"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <!-- School Marksheet -->
+                <RelativeLayout
+                    android:id="@+id/optSchoolMarksheet"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:background="@drawable/bg_card_white"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:padding="16dp">
+                    <ImageView android:id="@+id/iconSchool" android:layout_width="38dp" android:layout_height="38dp" android:layout_alignParentStart="true" android:layout_centerVertical="true" android:background="@drawable/bg_squircle_blue" android:padding="8dp" android:src="@drawable/ic_doc_scan" android:contentDescription="Marksheet" />
+                    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="14dp" android:layout_toEndOf="@+id/iconSchool" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="School Marksheet" android:textColor="@color/text_primary" android:textSize="15sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Academic grades &amp; subject marks" android:textColor="@color/text_secondary" android:textSize="12.5sp" />
+                    </LinearLayout>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:text="→" android:textColor="@color/text_secondary" android:textSize="16sp" />
+                </RelativeLayout>
+
+                <!-- Student ID -->
+                <RelativeLayout
+                    android:id="@+id/optStudentId"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:background="@drawable/bg_card_white"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:padding="16dp">
+                    <ImageView android:id="@+id/iconStudent" android:layout_width="38dp" android:layout_height="38dp" android:layout_alignParentStart="true" android:layout_centerVertical="true" android:background="@drawable/bg_squircle_blue" android:padding="8dp" android:src="@drawable/ic_user_profile" android:contentDescription="Student ID" />
+                    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="14dp" android:layout_toEndOf="@+id/iconStudent" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Student ID" android:textColor="@color/text_primary" android:textSize="15sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="School or college student identity card" android:textColor="@color/text_secondary" android:textSize="12.5sp" />
+                    </LinearLayout>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:text="→" android:textColor="@color/text_secondary" android:textSize="16sp" />
+                </RelativeLayout>
+
+                <!-- Degree Certificate -->
+                <RelativeLayout
+                    android:id="@+id/optDegreeCert"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:background="@drawable/bg_card_white"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:padding="16dp">
+                    <ImageView android:id="@+id/iconDegree" android:layout_width="38dp" android:layout_height="38dp" android:layout_alignParentStart="true" android:layout_centerVertical="true" android:background="@drawable/bg_squircle_blue" android:padding="8dp" android:src="@drawable/ic_shield_check" android:contentDescription="Degree" />
+                    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="14dp" android:layout_toEndOf="@+id/iconDegree" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Degree Certificate" android:textColor="@color/text_primary" android:textSize="15sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="University graduation diploma or certificate" android:textColor="@color/text_secondary" android:textSize="12.5sp" />
+                    </LinearLayout>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:text="→" android:textColor="@color/text_secondary" android:textSize="16sp" />
+                </RelativeLayout>
+
+                <!-- CATEGORY 3: Employment Documents -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="Employment Documents"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <!-- Employee ID -->
+                <RelativeLayout
+                    android:id="@+id/optEmployeeId"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:background="@drawable/bg_card_white"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:padding="16dp">
+                    <ImageView android:id="@+id/iconEmp" android:layout_width="38dp" android:layout_height="38dp" android:layout_alignParentStart="true" android:layout_centerVertical="true" android:background="@drawable/bg_squircle_blue" android:padding="8dp" android:src="@drawable/ic_user_profile" android:contentDescription="Employee ID" />
+                    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="14dp" android:layout_toEndOf="@+id/iconEmp" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Employee ID" android:textColor="@color/text_primary" android:textSize="15sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Company staff identity badge or card" android:textColor="@color/text_secondary" android:textSize="12.5sp" />
+                    </LinearLayout>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:text="→" android:textColor="@color/text_secondary" android:textSize="16sp" />
+                </RelativeLayout>
+
+                <!-- Experience Certificate -->
+                <RelativeLayout
+                    android:id="@+id/optExperienceCert"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:background="@drawable/bg_card_white"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:padding="16dp">
+                    <ImageView android:id="@+id/iconExp" android:layout_width="38dp" android:layout_height="38dp" android:layout_alignParentStart="true" android:layout_centerVertical="true" android:background="@drawable/bg_squircle_blue" android:padding="8dp" android:src="@drawable/ic_doc_scan" android:contentDescription="Experience" />
+                    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="14dp" android:layout_toEndOf="@+id/iconExp" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Experience / Employment Certificate" android:textColor="@color/text_primary" android:textSize="15sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Official employer service &amp; tenure letter" android:textColor="@color/text_secondary" android:textSize="12.5sp" />
+                    </LinearLayout>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:text="→" android:textColor="@color/text_secondary" android:textSize="16sp" />
+                </RelativeLayout>
+
+                <!-- CATEGORY 4: Other Documents -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="Other Documents &amp; Custom Upload"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <!-- Ration Card -->
+                <RelativeLayout
+                    android:id="@+id/optRationCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:background="@drawable/bg_card_white"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:padding="16dp">
+                    <ImageView android:id="@+id/iconRation" android:layout_width="38dp" android:layout_height="38dp" android:layout_alignParentStart="true" android:layout_centerVertical="true" android:background="@drawable/bg_squircle_blue" android:padding="8dp" android:src="@drawable/ic_doc_scan" android:contentDescription="Ration" />
+                    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="14dp" android:layout_toEndOf="@+id/iconRation" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ration Card" android:textColor="@color/text_primary" android:textSize="15sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Government food security document" android:textColor="@color/text_secondary" android:textSize="12.5sp" />
+                    </LinearLayout>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:text="→" android:textColor="@color/text_secondary" android:textSize="16sp" />
+                </RelativeLayout>
+
+                <!-- Others Option -->
                 <RelativeLayout
                     android:id="@+id/optOthers"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="8dp"
                     android:background="@drawable/bg_card_white"
                     android:clickable="true"
                     android:focusable="true"
                     android:padding="16dp">
-
-                    <ImageView
-                        android:id="@+id/iconOthers"
-                        android:layout_width="38dp"
-                        android:layout_height="38dp"
-                        android:layout_alignParentStart="true"
-                        android:layout_centerVertical="true"
-                        android:background="@drawable/bg_squircle_blue"
-                        android:backgroundTint="#F1F5F9"
-                        android:padding="8dp"
-                        android:src="@drawable/ic_doc_scan"
-                        android:contentDescription="Others" />
-
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_centerVertical="true"
-                        android:layout_marginStart="14dp"
-                        android:layout_toEndOf="@+id/iconOthers"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Others"
-                            android:textColor="@color/text_primary"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="Other custom or non-standard ID documents"
-                            android:textColor="@color/text_secondary"
-                            android:textSize="12.5sp" />
+                    <ImageView android:id="@+id/iconOthers" android:layout_width="38dp" android:layout_height="38dp" android:layout_alignParentStart="true" android:layout_centerVertical="true" android:background="@drawable/bg_squircle_blue" android:backgroundTint="#F1F5F9" android:padding="8dp" android:src="@drawable/ic_doc_scan" android:contentDescription="Others" />
+                    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="14dp" android:layout_toEndOf="@+id/iconOthers" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Other Identity Document (Custom)" android:textColor="@color/text_primary" android:textSize="15sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Type any document name to verify" android:textColor="@color/text_secondary" android:textSize="12.5sp" />
                     </LinearLayout>
-
-                    <TextView
-                        android:id="@+id/tvOthersArrow"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentEnd="true"
-                        android:layout_centerVertical="true"
-                        android:text="→"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="16sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:text="→" android:textColor="@color/text_secondary" android:textSize="16sp" />
                 </RelativeLayout>
 
                 <!-- Expanded Input Field Container for "Others" -->
@@ -404,7 +390,7 @@
                     android:id="@+id/layoutCustomDoc"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginTop="6dp"
                     android:background="@drawable/bg_card_white"
                     android:orientation="vertical"
                     android:padding="16dp"
@@ -424,7 +410,7 @@
                         android:layout_height="50dp"
                         android:layout_marginTop="8dp"
                         android:background="@drawable/bg_input_field"
-                        android:hint="e.g. Employee ID, Student ID, Voter Pass"
+                        android:hint="e.g. Club Membership, Certificate"
                         android:inputType="textCapWords"
                         android:paddingStart="14dp"
                         android:paddingEnd="14dp"

@@ -27,4 +27,16 @@
     <string name="auth_title">Welcome Back</string>
     <string name="auth_subtitle">Sign in to access secure document verification</string>
     <string name="auth_button_sign_in">Sign In  →</string>
+
+    <!-- QR & Barcode Scanner strings -->
+    <string name="cd_back">Back</string>
+    <string name="qr_scanner_title">QR &amp; Barcode Scanner</string>
+    <string name="btn_gallery">Gallery</string>
+    <string name="btn_flash_off">Flash Off</string>
+    <string name="qr_scan_hint">Point at QR/barcode or tap Capture &amp; Scan</string>
+    <string name="btn_capture_scan_now">Capture &amp; Scan Now</string>
+    <string name="qr_scanning_live_hd">Scanning Live (HD)...</string>
+    <string name="qr_waiting_instruction">Hold QR code steady inside the frame, tap the preview to focus, or tap Capture &amp; Scan Now.</string>
+    <string name="btn_scan_again">Scan Again</string>
+    <string name="btn_copy_and_done">Copy &amp; Done</string>
 </resources>

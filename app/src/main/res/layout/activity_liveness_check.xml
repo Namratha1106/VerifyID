@@ -140,10 +140,16 @@
                 android:layout_marginTop="20dp"
                 android:background="@drawable/bg_card_white">
 
+                <androidx.camera.view.PreviewView
+                    android:id="@+id/previewView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
                 <com.example.verifyid.FaceScanIllustrationView
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:layout_gravity="center" />
+                    android:layout_gravity="center"
+                    android:visibility="gone" />
 
                 <!-- Action Instruction Prompt -->
                 <TextView
